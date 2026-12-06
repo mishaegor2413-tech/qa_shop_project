@@ -199,7 +199,7 @@ def test_registration_without_special_char(password):
             password=password 
         )
 
-# Тестирование пароля с специальным символос
+# Тестирование пароля с специальным символом
 @pytest.mark.parametrize("password", [
     "Python!123",
     "Password@123"

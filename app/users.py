@@ -1,3 +1,5 @@
+users = []
+
 def register_user(name, age, email, password):
 
     # Проверка имени
@@ -43,13 +45,18 @@ def register_user(name, age, email, password):
         raise ValueError("Пароль должен содержать хотя бы одну заглавную букву")
     if not any(char in "!@#$%&*" for char in password):
         raise ValueError("Пароль должен содержать хотя бы один специальный символ")
-    return(
-        {"name": name,
+    user = {
+        "name": name,
         "age": age,
         "email": email,
-        "password": password })
+        "password": password
+    }
+    
+    users.append(user)
+    return user
 
-print(register_user("Ivan", 18, "ivan@mail.company", "Python!123"))
+
+
     
    
    
