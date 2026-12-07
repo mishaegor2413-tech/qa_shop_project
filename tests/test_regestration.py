@@ -58,12 +58,12 @@ def test_registration_age_below_minimum(age):
             password="Python!123"
         )
 
+# Тестирование корректного возраста
 @pytest.mark.parametrize("age", [
     18,
     19
 ])
 
-# Тестирование корректного возраста
 def test_registration_valid_age(age):
     result=register_user(
             name="Ivan",
