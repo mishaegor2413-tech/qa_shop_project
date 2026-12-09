@@ -1,6 +1,8 @@
 users = []
+next_user_id = 1
 
 def register_user(name, age, email, password):
+    global next_user_id
 
     # Проверка имени
     if not isinstance(name, str):
@@ -49,16 +51,14 @@ def register_user(name, age, email, password):
         "name": name,
         "age": age,
         "email": email,
-        "password": password
+        "password": password,
+        "user_id": next_user_id
     }
     
     users.append(user)
+    next_user_id += 1
     return user
 
 
-
-    
-   
-   
 
    

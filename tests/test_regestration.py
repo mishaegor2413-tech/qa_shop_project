@@ -1,5 +1,5 @@
 import pytest
-from app.users import register_user 
+from app.users import register_user, users 
 
 # Тестирование успешной регистрации
 def test_registration_success():
@@ -14,7 +14,8 @@ def test_registration_success():
     "name": "Ivan",
     "age": 20,
     "email": "ivan@mail.com",
-    "password": "Python!123"
+    "password": "Python!123",
+    "user_id": 1
 }
 
     assert result == expected
@@ -244,3 +245,33 @@ def test_registration_with_digit(password):
             )
 
     assert result["password"] == password
+
+def test_users_have_unique_ids():
+    user1 = register_user(
+        name = "Ivan",
+        age = 20,
+        email = "ivan@mail.com",
+        password = "Python!123"
+    )
+    user2 = register_user(
+        name = "Petr",
+        age = 20,
+        email = "petr@mail.com",
+        password = "Python!123"
+    )
+    users.remove(user1)
+    user3 = register_user(
+            name = "Alex",
+            age = 20,
+            email = "alex@mail.com",
+            password = "Python!123"
+        )
+
+
+    assert user1["user_id"] != user2["user_id"]
+    assert user2["user_id"] != user3["user_id"]
+    assert user3["user_id"] == 3
+
+
+
+    
